@@ -1,0 +1,11 @@
+{
+  "name": "kanninja",
+  "version": "0.1.0",
+  "description": "kanNINJA turns project management into something an agent does. Create boards, break down work, move tasks, and run standups by talking to your AI instead of clicking around a UI.",
+  "mcpServers": {
+    "kanninja": {
+      "httpUrl": "https://mcp.kanninja.com/mcp"
+    }
+  },
+  "contextFileName": "GEMINI.md"
+}

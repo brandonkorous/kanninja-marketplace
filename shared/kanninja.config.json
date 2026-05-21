@@ -1,0 +1,39 @@
+{
+  "version": "0.1.0",
+  "product": {
+    "name": "kanNINJA",
+    "id": "kanninja",
+    "tagline": "An AI-native Kanban board you can run from any chat.",
+    "description": "kanNINJA turns project management into something an agent does. Create boards, break down work, move tasks, and run standups by talking to your AI instead of clicking around a UI.",
+    "homepage": "https://kanninja.com",
+    "docs": "https://kanninja.com/docs/mcp"
+  },
+  "vendor": {
+    "name": "WizeWorks",
+    "email": "support@kanninja.com"
+  },
+  "repo": "brandonkorous/kanninja-marketplace",
+  "marketplace": "wizeworks",
+  "license": "MIT",
+  "keywords": ["kanban", "project-management", "tasks", "productivity", "agile", "kanninja"],
+  "mcp": {
+    "serverName": "kanninja",
+    "remote": {
+      "url": "https://mcp.kanninja.com/mcp",
+      "transport": "http",
+      "auth": "oauth2"
+    },
+    "stdio": {
+      "package": "kanninja-mcp",
+      "command": "npx",
+      "args": ["-y", "kanninja-mcp"],
+      "env": { "KANNINJA_API_KEY": "${KANNINJA_API_KEY}" }
+    }
+  },
+  "vocabulary": {
+    "board": "Dojo",
+    "card": "Kata",
+    "list": "Column",
+    "team": "Clan"
+  }
+}

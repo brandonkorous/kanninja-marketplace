@@ -1,0 +1,51 @@
+{
+  "name": "kanNINJA",
+  "description": "kanNINJA turns project management into something an agent does. Create boards, break down work, move tasks, and run standups by talking to your AI instead of clicking around a UI.",
+  "version": "0.1.0",
+  "vendor": {
+    "name": "WizeWorks",
+    "email": "support@kanninja.com"
+  },
+  "homepage": "https://kanninja.com",
+  "mcp": {
+    "url": "https://mcp.kanninja.com/mcp",
+    "transport": "streamable_http",
+    "authorization": "oauth2"
+  },
+  "categories": [
+    "productivity",
+    "project-management"
+  ],
+  "suggestedPrompts": [
+    {
+      "id": "capture",
+      "name": "Capture",
+      "summary": "Pull action items out of notes and file them as Kata.",
+      "prompt": "Turn notes into Kata in kanNINJA.\n\n1. Take the text I give you — meeting notes, a brain dump, a message thread.\n2. Pull out the real action items. Each becomes one Kata: a verb-first title and a one-line description. Drop FYIs and decisions that aren't tasks.\n3. Ask which Dojo and Column they should land in. `list_boards` to match.\n4. Show me the extracted Kata and wait for my OK — let me cut or merge before anything is created.\n5. On approval, file them in one `bulk_create_tasks` call. Report what landed.\n\nIf something names an owner or a date, note it for me — but don't assign or schedule without a thumbs-up."
+    },
+    {
+      "id": "plan-sprint",
+      "name": "Plan sprint",
+      "summary": "Break a goal into Kata and lay them out on a Dojo.",
+      "prompt": "Help me plan a sprint in kanNINJA.\n\n1. Ask for the goal if I haven't given one, and which Dojo it belongs on. Run `list_boards` to match; if it doesn't exist yet, offer to create it.\n2. Break the goal into Kata — each one a half-day to two-day slice of real work, with a clear title and a one-line description of what \"done\" means.\n3. Show me the proposed list of Kata and wait for my OK. Adjust on feedback.\n4. On approval, create them in one `bulk_create_tasks` call into the Backlog (or the Column I name). For a brand-new Dojo, use `create_board_with_structure` to make the board, Columns, and Kata together.\n5. Report back what landed where, in kanNINJA terms.\n\nDon't assign owners or set due dates unless I ask. Don't invent scope — if the goal is vague, ask one sharp question instead of guessing."
+    },
+    {
+      "id": "recap",
+      "name": "Recap",
+      "summary": "Summarize where a Dojo stands right now.",
+      "prompt": "Give me a recap of a Dojo.\n\n1. Ask which Dojo if it's not obvious. `get_board` for the full picture.\n2. Summarize:\n   - **Flow** — how many Kata sit in each Column, and where work is piling up.\n   - **Momentum** — what reached done recently, and what's been sitting still.\n   - **Risks** — overdue, blocked, or unassigned Kata worth knowing about.\n3. Lead with a two-sentence headline a manager could read aloud, then the detail.\n4. End with the one thing I should look at first. This is read-only — don't change anything."
+    },
+    {
+      "id": "standup",
+      "name": "Standup",
+      "summary": "Turn your assigned Kata into a tight standup update.",
+      "prompt": "Draft my standup update from kanNINJA.\n\n1. Call `get_my_work` to pull every Kata assigned to me, grouped by Dojo.\n2. Sort them into three buckets:\n   - **Shipped** — Kata in a done Column, or completed since yesterday.\n   - **In progress** — Kata I'm actively moving.\n   - **Blocked** — Kata with a blocked label, an overdue due date, or a comment flagging a blocker.\n3. Write it as Yesterday / Today / Blockers. One speakable line per Kata, leading with the title.\n4. Keep it under 120 words. Don't pad — if a bucket is empty, drop it. If I have no assigned Kata, say so plainly."
+    },
+    {
+      "id": "triage",
+      "name": "Triage",
+      "summary": "Sweep a Dojo for stale, blocked, and unassigned Kata.",
+      "prompt": "Triage a Dojo for me.\n\n1. Ask which Dojo if I didn't say. `get_board` to load its Columns and Kata.\n2. Flag anything that needs attention:\n   - **Stale** — no activity in 7+ days and not in a done Column.\n   - **Blocked** — a blocked label, or a comment naming a blocker.\n   - **Unassigned** — an active Kata with nobody on it.\n   - **Overdue** — past its due date and not done.\n3. Group the findings and show them to me — counts first, then the list. Don't change anything yet.\n4. Offer concrete fixes (reassign, nudge a due date, move to a Column, add a comment) and apply only the ones I approve. Batch approved changes with `bulk_update_tasks`."
+    }
+  ]
+}

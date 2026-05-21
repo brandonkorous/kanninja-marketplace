@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "kanninja": {
+      "type": "http",
+      "url": "https://mcp.kanninja.com/mcp"
+    }
+  }
+}

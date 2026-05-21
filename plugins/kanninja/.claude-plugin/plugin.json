@@ -1,0 +1,20 @@
+{
+  "name": "kanninja",
+  "description": "kanNINJA turns project management into something an agent does. Create boards, break down work, move tasks, and run standups by talking to your AI instead of clicking around a UI.",
+  "version": "0.1.0",
+  "author": {
+    "name": "WizeWorks",
+    "email": "support@kanninja.com"
+  },
+  "homepage": "https://kanninja.com",
+  "repository": "https://github.com/brandonkorous/kanninja-marketplace",
+  "license": "MIT",
+  "keywords": [
+    "kanban",
+    "project-management",
+    "tasks",
+    "productivity",
+    "agile",
+    "kanninja"
+  ]
+}
